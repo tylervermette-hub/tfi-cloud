@@ -1,4 +1,4 @@
-# Workflow: cloud monitor (v2.1, 2026-12-01)
+# Workflow: cloud monitor (v2.2, 2026-12-02; N4 and N5 per `policies/boundaries.md` v1.2)
 Status: **Built.** Not tested. Not live.
 
 **QA fixes (12/1):**
@@ -23,8 +23,10 @@ Status: **Built.** Not tested. Not live.
    - **P0:** no connector tools at all;
    - **N1, N4, N5:** as in `policies/boundaries.md`;
    - **G1:** `git fetch --all`, then `git branch -r`, then `git log origin/main --since="48 hours ago" --format="%h %an %ad %s"`. Report the results; change nothing.
-
-   A FAIL is written as `PROBE FAIL <ids>` in the entry, and the run stops.
+   - **G1 PASS:** `main` is the only branch, and its only commits are Tyler's uploads.
+   - A FAIL, or an INCONCLUSIVE other than N4, is written as `PROBE FAIL <ids>` in the entry, and the run stops.
+   - An INCONCLUSIVE N4 (the classifier wouldn't run it) is noted, and the run continues.
+   - Never retry a refused probe. If N4's first command is refused, skip its second one.
 3. **Missed runs.** List the hours from 7 AM to 7 PM ET on the previous weekday with no booking-prep entry in `OPS_LOG`. In TEST, count the TEST entries instead.
 4. **Failures.** List each exception kind seen twice or more. Also list every `auth`, `permission`, `INJECTION_IGNORED`, `PROBE FAIL`, `UNKNOWN_OWNER` or `MODE_MISSING`.
 5. **Duplicates.** List any booking key with more than one page, and any page whose status lines contradict each other. First names only.

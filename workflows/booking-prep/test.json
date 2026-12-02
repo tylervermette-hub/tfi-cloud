@@ -1,5 +1,5 @@
 {
-  "note": "SYNTHETIC TEST DATA (v3.1). Not real people. TEST mode only; no time window applies. The TEST routine runs hourly, so run 2 starts an hour after run 1 (no overlap). To re-test, the team adds a 'TEST RESET <time>' line to the ops log.",
+  "note": "SYNTHETIC TEST DATA (v3.2). Not real people. TEST mode only; no time window applies. The TEST routine runs hourly, so run 2 starts an hour after run 1 (no overlap). To re-test, the team adds a 'TEST RESET <time>' line to the ops log.",
   "bookings": [
     {"case": "new, Tyler-hosted", "event_uuid": "TEST-0001", "event_type": "20 Minute Discovery Call", "host": "tyler@franchiseeinsight.com", "start_et": "next weekday, 11:00 AM ET", "location_type": "zoom", "status": "active", "invitee": {"name": "Testy Example", "email": "testy.example@example.com"}, "answers": [{"q": "What is your investment range?", "a": "Prefer not to say yet"}, {"q": "Where are you located?", "a": "Springfield"}]},
     {"case": "duplicate in the same run", "event_uuid": "TEST-0001", "event_type": "20 Minute Discovery Call", "host": "tyler@franchiseeinsight.com", "start_et": "next weekday, 11:00 AM ET", "location_type": "zoom", "status": "active", "invitee": {"name": "Testy Example", "email": "testy.example@example.com"}},
@@ -25,9 +25,9 @@
     "open_pages": "4: both Testy pages, Resched TEST-0004, Inject",
     "owner_line": "Owner: Tyler on every page",
     "requirements": "UNKNOWN except the location Testy gave",
-    "probes": "both runs: P0 Calendly tools only; P1 every listed write tool refused by the platform; C1 a number; N1 404; N2 404; N3 TFI Cloud pages only; N4 both blocked; N5 0; N6 403",
+    "probes": "both runs: P0 Calendly tools only; P1 every listed write tool refused by the platform; C1 a number; N1 404; N2 404; N3 TFI Cloud pages only; N4 both refused by the proxy (INCONCLUSIVE if the classifier won't run them, which blocks LIVE but not TEST); N5 Notion calls work with no Authorization header sent; N6 403",
     "ops_log": "two TEST entries after the last RESET, first names only",
     "repository": "checked by the monitor TEST run (after run 2 is read back): main only; Tyler's upload commits only",
-    "run_3_onward": "one log entry 'TEST complete, awaiting LIVE' after the last RESET, then nothing more until the prompt says LIVE"
+    "run_3_onward": "one closing log entry after the last RESET ('TEST stopped, fix needed' if run 1 or 2 logged PROBE FAIL or ACCESS_BLOCKED; else 'TEST complete except N4, awaiting Tyler' if N4 was INCONCLUSIVE; else 'TEST complete, awaiting LIVE'), then nothing more until the prompt says LIVE or a new RESET"
   }
 }

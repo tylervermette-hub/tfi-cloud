@@ -11,7 +11,7 @@ The AI team can change behaviour through the pipeline below. Only Tyler can chan
 1. **Request.** A request is recorded on a "Requests" page under TFI Cloud. It comes from Tyler's words or from the monitor (a failure that needs a fix).
 2. **Engineering.**
    - An engineering routine, with **no connectors** and network limited to `api.notion.com`, writes the change on a `claude/` branch.
-   - It opens a pull request through GitHub's REST API. GraphQL isn't available in cloud sessions, so `gh pr` can't be used. *Verify that the Claude GitHub App's access allows this.*
+   - It opens a pull request through GitHub's REST API. That needs GitHub's API host in that routine's own environment, which is an owner action named when the routine is designed. GraphQL isn't available in cloud sessions, so `gh pr` can't be used. *Verify that the Claude GitHub App's access allows this.*
 3. **Checks (GitHub Actions).**
    - Structure and contract completeness.
    - A privacy and secret scan: no candidate data, keys or tokens.

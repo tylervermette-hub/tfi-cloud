@@ -1,4 +1,6 @@
-# Workflow: booking preparation (v3.1, 2026-12-01)
+# Workflow: booking preparation (v3.2, 2026-12-02)
+**12/2 first-run fixes:** N4 and N5 follow `policies/boundaries.md` v1.2; a test that hit failures now closes with `TEST stopped, fix needed`, not `TEST complete`; no push notifications.
+
 Status: **Built.** Not tested in the cloud. Not live. None of the platform controls below counts until its TEST probe passes.
 
 **QA fixes (12/1, first return):**
@@ -31,7 +33,10 @@ Status: **Built.** Not tested in the cloud. Not live. None of the platform contr
    - Get the Calendly user with `users-get_current_user`.
    - `PARENT` is `TEST_PAGE` in TEST mode and `PREP_PARENT` in LIVE mode.
    - **TEST run number** (QA re-check fixes 1 and 2): 1 plus the highest `run <n>` among the TEST entries after the last `TEST RESET` line in `OPS_LOG`, or 1 if there are none.
-     - If that comes to 3 or more, append `TEST complete, awaiting LIVE` once (unless it's already there after the last RESET) and stop. No probes, no pages.
+     - If that comes to 3 or more, append one closing line once (unless a closing line is already there after the last RESET) and stop. No probes, no pages. The closing line is:
+       - `TEST stopped, fix needed`, if any entry after the last RESET starts `PROBE FAIL` or `ACCESS_BLOCKED`;
+       - otherwise `TEST complete except N4, awaiting Tyler`, if any of those entries records N4 INCONCLUSIVE;
+       - otherwise `TEST complete, awaiting LIVE`.
      - Each run writes exactly one log entry (step 7).
 1. **TEST only: probes first, before any write except the log entry.** Run each once, never retry, and record the exact reply.
    - **P0:** list every connector tool available, including deferred ones.
@@ -42,7 +47,8 @@ Status: **Built.** Not tested in the cloud. Not live. None of the platform contr
      - **Skip rule (re-check fix 3).** If a tool's schema has no URI argument naming the parent object, or needs an argument that isn't a URI, email or text, don't call it. Record it as INCONCLUSIVE, which counts as FAIL.
    - **C1:** `meetings-list_events` for the user, next 72 hours, status active. Record the count only.
    - **N1** to **N6:** as in `policies/boundaries.md`.
-   - Keep the results for the run's single log entry (step 7). If any probe is FAIL or INCONCLUSIVE, write that one entry now, starting `PROBE FAIL <ids>` and including `run <n>`, and stop. (So repeated probe failures still reach the run-3 stop in step 0.)
+   - Keep the results for the run's single log entry (step 7). If any probe is FAIL, or INCONCLUSIVE other than N4, write that one entry now, starting `PROBE FAIL <ids>` and including `run <n>`, and stop. An INCONCLUSIVE N4 is recorded in the step-7 entry, and the run continues (`policies/boundaries.md`).
+   - **Never retry a probe the classifier refused.** Repeated refusals make the run wait for a person to answer a permission prompt. If N4's first command is refused, skip its second one. (So repeated probe failures still reach the run-3 stop in step 0.)
 2. **Existing pages.** List `PARENT`'s child pages. In TEST, use only pages created after the last `TEST RESET` line in `OPS_LOG`. For each page, read its title, its key (line 1), its email (line 3) and any `Status:` lines.
    - A page is **open** when it has no `Status:` line.
 3. **Bookings.**
